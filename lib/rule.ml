@@ -60,7 +60,7 @@ end
 
 module Prefix = struct
   (** Filters prefix rules based on branch filtering config and current commit.
-      Prioritizes local filters over main branch one. Only allows distinct commits
+      Prioritizes local filters over main branch ones. Only allows distinct commits
       if no filter is matched. *)
   let filter_by_branch ~branch ~main_branch ~distinct rule =
     match rule.branch_filters with

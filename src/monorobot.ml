@@ -40,7 +40,7 @@ let http_server_action addr port config secrets state logfile loglevel =
 let check_gh_action file json config secrets state =
   match Github.event_of_filename (Filename.basename file) with
   | None ->
-    log#error "aborting because payload %s is not named properly, named should be KIND.NAME_OF_PAYLOAD.json" file
+    log#error "aborting because payload %s is not named properly, name should be KIND.NAME_OF_PAYLOAD.json" file
   | Some kind ->
   match Std.input_file file with
   | exception exn -> log#error ~exn "failed to read file %s" file
