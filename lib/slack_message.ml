@@ -256,7 +256,7 @@ let populate_compare repository (compare : compare) =
   in
   match compare.total_commits = 0 with
   | true ->
-    let no_commit_msg = "There are no commit difference in this compare!" in
+    let no_commit_msg = "There are no commit differences in this compare!" in
     { base with text = Some no_commit_msg; fallback = Some no_commit_msg }
   | false ->
     let commits_unfurl = List.map (populate_commit ~include_changes:false repository) compare.commits in
